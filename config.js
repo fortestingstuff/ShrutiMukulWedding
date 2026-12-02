@@ -6,7 +6,7 @@ window.CONFIG = {
 
   // Paste your Google Apps Script web app URL here (see README.md).
   // Leave empty to test: RSVPs then only print in the browser console.
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyMoP8gJRYD_WFZsQl2Kz_2fKtfL5-RHxCNJwsK4wZNNU25Jjc-tlYz6OSgCioB1QnK/exec",
   rsvpBy: "10 January 2027",
 
   weddingStart: "2027-02-12T19:00:00+05:30", // countdown target (India time)
