@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Save the Date · wreath story (animated)</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f1e8; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #stage > * { position: absolute; left: 0; top: 0; }
+  svg { overflow: visible; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--len, 1s) ease-in-out forwards; animation-delay: var(--d, 0s); }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop .7s cubic-bezier(.2,1.5,.4,1) both; animation-delay: var(--d, 0s); }
+  .fade { animation: fade .9s ease both; animation-delay: var(--d, 0s); }
+  .rise { animation: rise 1.4s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  .wipe { animation: wipe 1.5s cubic-bezier(.5,0,.2,1) both; animation-delay: var(--d, 0s); }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.2s ease-in-out infinite alternate; animation-delay: var(--sw, 0s); }
+  .petal { animation: fall var(--t, 6s) linear infinite; animation-delay: var(--d, 0s); opacity: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.1) rotate(-30deg); } 65% { opacity: 1; transform: scale(1.12) rotate(4deg); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(70px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+  @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+  @keyframes fall { 0% { opacity: 0; transform: translate(0, -60px) rotate(0); } 8% { opacity: .9; } 92% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx, 60px), 1980px) rotate(520deg); } }
+  @keyframes bloomIn { from { opacity: 0; transform: scale(.82); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+  .gold { background: linear-gradient(180deg, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .grain { inset: -20px; width: 1120px; height: 1960px; pointer-events: none; opacity: .5; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .06' numOctaves='4' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="lib/logo-hindi.js"></script>
+<script>
+(function () {
+  "use strict";
+  const q = new URLSearchParams(location.search), V = q.get("v") || "blush";
+  const NS = "http://www.w3.org/2000/svg";
+  const PAL = {
+    blush: { paper: "#f7f1e8", g: ["#8a5a1e", "#d8a85c", "#9a6a28"], txt: "#9a6b2f", bl: ["#fbd0da", "#f08aa6"], rim: "#e27b9a", ctr: "#f7c85a", leaf: ["#8fb07e", "#6f9462"], bud: "#f29db4", kind: "blossom",
+      sky: ["#fbd0c0", "#f7bfd0", "#fdf1e4"], mtn: ["#9db6d1", "#c9d9e8", "#7f9cbc"], city: "#8da3b8", sea: ["#7cc5cf", "#a9dfe0"], sand: "#f3dfc0", pet: "#f6b3c4",
+      P: { a: "#e0708a", b: "#8c4b5c", c: "#d9a85a", ink: "#5a3b3b", soft: "#f8d6dc", pale: "#fffaf3" } },
+    sage: { paper: "#f4f3ea", g: ["#7a6a2a", "#cdb468", "#8a7a34"], txt: "#7a6a34", bl: ["#ffffff", "#e7e1cf"], rim: "#b9b39a", ctr: "#4a4a55", leaf: ["#a6bba0", "#7f9a82"], bud: "#d9d3bd", kind: "anemone",
+      sky: ["#dbe8d3", "#cfe4e0", "#f8f6e9"], mtn: ["#8fa89a", "#c4d6cb", "#6f8c80"], city: "#7f9a96", sea: ["#79b8b4", "#a9d9d2"], sand: "#efe3c8", pet: "#f4f1e4",
+      P: { a: "#7f9a82", b: "#4f6a58", c: "#cdb468", ink: "#3f4a3f", soft: "#dbe8d3", pale: "#fffdf6" } },
+    dusk: { paper: "#f4f0f7", g: ["#7a5a2e", "#d4a95e", "#8a6a34"], txt: "#80602e", bl: ["#e1d4f6", "#a98ad8"], rim: "#8d6fc2", ctr: "#f2c45a", leaf: ["#7f9a78", "#5e7d62"], bud: "#b79be0", kind: "blossom",
+      sky: ["#c9bbef", "#f2b6c8", "#ffe4c4"], mtn: ["#6f6fa8", "#a9a6d6", "#54548c"], city: "#5f6a9a", sea: ["#5b78b8", "#8fa6d8"], sand: "#f0dcc4", pet: "#c9b3ee",
+      P: { a: "#9a7ad0", b: "#5a4a8a", c: "#d4a95e", ink: "#3a3358", soft: "#e3d8f6", pale: "#fffaf6" } }
+  };
+  const T = PAL[V] || PAL.blush;
+  const st = document.createElement("style");
+  st.textContent = `:root{--g1:${T.g[1]};--g2:${T.g[0]};--g3:${T.g[2]}} html,body{background:${T.paper}}`;
+  document.head.appendChild(st);
+  const S = document.getElementById("stage");
+  const H = window.MSLogoHindi;
+  const add = (parent, html) => { parent.insertAdjacentHTML("beforeend", html); return parent.lastElementChild; };
+
+  /* paper */
+  add(S, `<div style="width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 38%, #fffdf8 0%, ${T.paper} 60%, ${T.paper} 100%)"></div>`);
+  add(S, `<div class="grain"></div>`);
+
+  /* title + monogram */
+  add(S, `<div class="fade" style="--d:.2s;left:0;width:1080px;text-align:center;top:96px;white-space:nowrap;font:400 170px/1.1 'Pinyon Script',cursive"><span class="gold wipe" style="--d:.4s;display:inline-block;padding:0 40px">Save the Date</span></div>`);
+  add(S, `<div style="left:0;width:1080px;top:250px;height:360px">
+      <div class="gold wipe" style="--d:1.9s;position:absolute;left:250px;top:10px;font:700 350px/1 'Cormorant Garamond',serif;letter-spacing:-.02em;padding-right:30px">M</div>
+      <div class="gold wipe" style="--d:2.7s;position:absolute;left:520px;top:-44px;font:400 330px/1 'Great Vibes',cursive;padding:70px 40px 20px 0">S</div></div>`);
+  add(S, `<div class="fade" style="--d:3.9s;left:0;width:1080px;text-align:center;top:598px;font:500 44px 'DM Sans',sans-serif;letter-spacing:.04em;color:${T.txt}">#MukulWedsShruti</div>`);
+
+  /* ---------- vines ---------- */
+  const art = add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute"></svg>`);
+  const defs = add(art, `<defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.sky[0]}"/><stop offset=".55" stop-color="${T.sky[1]}"/><stop offset="1" stop-color="${T.sky[2]}"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.sea[0]}"/><stop offset="1" stop-color="${T.sea[1]}"/></linearGradient>
+    <radialGradient id="pg" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="${T.bl[0]}"/><stop offset="1" stop-color="${T.bl[1]}"/></radialGradient>
+    <filter id="wcb"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" result="d"/><feGaussianBlur in="d" stdDeviation=".9"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+    <mask id="sm" maskUnits="userSpaceOnUse" x="0" y="1000" width="1080" height="560"><ellipse cx="540" cy="1290" rx="372" ry="190" fill="#fff" filter="url(#wcb)"/></mask></defs>`);
+
+  const L = "M345 770 C292 850 262 950 280 1050 C296 1140 330 1230 392 1308 C428 1350 472 1392 522 1430";
+  const mirror = (d) => { let i = 0; return d.replace(/-?\d+(\.\d+)?/g, (m) => (i++ % 2 === 0 ? String(1080 - parseFloat(m)) : m)); };
+  const R = mirror(L);
+  function vine(d, sideSeed, side) {
+    const g = add(art, `<g></g>`);
+    add(g, `<path d="${d}" fill="none" stroke="${T.leaf[1]}" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:4.3s;--len:2.6s"/>`);
+    const p = add(g, `<path d="${d}" fill="none"/>`); const len = p.getTotalLength();
+    const items = [];
+    const N = 22;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, pt = p.getPointAtLength(len * t), p2 = p.getPointAtLength(Math.min(len, len * t + 3)), p1 = p.getPointAtLength(Math.max(0, len * t - 3));
+      const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI, nx = -(p2.y - p1.y), ny = p2.x - p1.x, nl = Math.hypot(nx, ny) || 1;
+      items.push({ t, x: pt.x, y: pt.y, ang, nx: nx / nl, ny: ny / nl, i });
+    }
+    const dly = (t) => (4.5 + t * 2.4).toFixed(2) + "s";
+    items.forEach((it) => {
+      const s = (it.i % 2 ? 1 : -1) * (T.kind === "anemone" ? 16 : 14);
+      // leaves
+      const lx = it.x + it.nx * s * .5, ly = it.y + it.ny * s * .5, la = it.ang + (it.i % 2 ? -50 : 50) + (side < 0 ? 0 : 0);
+      const lenL = 40 + (it.i % 3) * 8;
+      if (T.kind === "anemone") add(g, `<g class="pop" style="--d:${dly(it.t)}"><g transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${la})"><circle cx="${lenL * .55}" cy="0" r="${(lenL * .42).toFixed(1)}" fill="${T.leaf[it.i % 2]}" opacity=".92"/><line x1="0" y1="0" x2="${lenL * .55}" y2="0" stroke="${T.leaf[1]}" stroke-width="2"/></g></g>`);
+      else add(g, `<g class="pop" style="--d:${dly(it.t)}"><g transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${la})"><path d="M0 0 C${lenL * .3} ${-lenL * .3} ${lenL * .75} ${-lenL * .22} ${lenL} 0 C${lenL * .75} ${lenL * .22} ${lenL * .3} ${lenL * .3} 0 0Z" fill="${T.leaf[it.i % 2]}" opacity=".95" stroke="${T.leaf[1]}" stroke-width="1"/><path d="M0 0 L${lenL * .9} 0" stroke="${T.leaf[1]}" stroke-width="1.2" opacity=".6"/></g></g>`);
+    });
+    items.forEach((it) => {
+      if (it.i % 2 === 1 && it.i < N) return;
+      const big = it.i % 4 === 0;
+      const r = (big ? 40 : 28) + (it.i % 3) * 3, off = (it.i % 4 === 0 ? 0 : 1) * ((it.i % 8 < 4 ? 1 : -1) * 22);
+      const fx = it.x + it.nx * off, fy = it.y + it.ny * off;
+      add(g, `<g class="pop" style="--d:${dly(it.t + .03)}"><g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${(it.i * 47) % 360})"><g class="sway" style="--sw:${(it.i * .17 % 2).toFixed(2)}s">${flower(r, it.i)}</g></g></g>`);
+    });
+    // buds
+    items.forEach((it) => { if (it.i % 4 === 2) add(g, `<g class="pop" style="--d:${dly(it.t + .05)}"><circle cx="${(it.x + it.nx * 30).toFixed(1)}" cy="${(it.y + it.ny * 30).toFixed(1)}" r="7" fill="${T.bud}" stroke="${T.rim}" stroke-width="1" opacity=".95"/></g>`); });
+    return { path: p, len };
+  }
+  function flower(r, i) {
+    let s = "";
+    if (T.kind === "anemone") {
+      for (let k = 0; k < 7; k++) s += `<path d="M0 0 C${-r * .5} ${-r * .15} ${-r * .55} ${-r * .95} 0 ${-r} C${r * .55} ${-r * .95} ${r * .5} ${-r * .15} 0 0Z" fill="url(#pg)" stroke="${T.rim}" stroke-width="1" stroke-opacity=".7" transform="rotate(${k * 51.4})"/>`;
+      return s + `<circle r="${(r * .24).toFixed(1)}" fill="${T.ctr}"/><circle r="${(r * .12).toFixed(1)}" fill="#111"/>`;
+    }
+    for (let k = 0; k < 5; k++) s += `<path d="M0 0 C${-r * .62} ${-r * .12} ${-r * .6} ${-r * 1.02} 0 ${-r} C${r * .6} ${-r * 1.02} ${r * .62} ${-r * .12} 0 0Z" fill="url(#pg)" stroke="${T.rim}" stroke-width="1.2" stroke-opacity=".6" transform="rotate(${k * 72})"/><path d="M0 -4 L0 ${-r * .7}" stroke="${T.rim}" stroke-width="1" opacity=".35" transform="rotate(${k * 72})"/>`;
+    s += `<circle r="${(r * .17).toFixed(1)}" fill="${T.ctr}"/>`;
+    for (let k = 0; k < 6; k++) s += `<circle cx="${(Math.cos(k * 1.047) * r * .3).toFixed(1)}" cy="${(Math.sin(k * 1.047) * r * .3).toFixed(1)}" r="2.2" fill="${T.ctr}" opacity=".9"/>`;
+    return s;
+  }
+
+  /* ---------- watercolor scene ---------- */
+  const sc = add(art, `<g class="scene" style="animation:bloomIn 2.4s ease 5.2s both;transform-origin:540px 1290px"><g mask="url(#sm)"><g filter="url(#wc)">
+    <rect x="160" y="1080" width="760" height="420" fill="url(#sky)"/>
+    <circle cx="650" cy="1250" r="78" fill="#fff6dc" opacity=".8"/>
+    <path d="M168 1390 L318 1190 L376 1252 L462 1132 L624 1390Z" fill="${T.mtn[0]}"/>
+    <path d="M462 1132 L520 1210 L492 1198 L470 1236 L448 1206 L418 1226Z" fill="#fff" opacity=".95"/>
+    <path d="M318 1190 L376 1252 L350 1244 L330 1270 L300 1236Z" fill="${T.mtn[1]}" opacity=".9"/>
+    <path d="M168 1390 L246 1286 L330 1390Z" fill="${T.mtn[2]}" opacity=".55"/>
+    <path d="M540 1390 L650 1262 L760 1390Z" fill="${T.mtn[0]}" opacity=".7"/>
+    <g fill="${T.city}" opacity=".92"><rect x="676" y="1308" width="26" height="82"/><rect x="706" y="1284" width="30" height="106"/><rect x="740" y="1318" width="22" height="72"/><rect x="800" y="1300" width="34" height="90"/><rect x="838" y="1330" width="26" height="60"/><rect x="770" y="1250" width="6" height="140"/><ellipse cx="773" cy="1258" rx="30" ry="9"/><path d="M771 1230 L773 1214 L775 1230Z"/></g>
+    <g fill="${T.mtn[2]}" opacity=".8"><path d="M215 1390 l22 -62 l22 62z M246 1390 l18 -48 l18 48z M820 1392 l20 -54 l20 54z"/></g>
+    <path d="M160 1380 C300 1362 420 1396 540 1380 C660 1364 780 1396 920 1378 L920 1500 L160 1500Z" fill="url(#sea)"/>
+    <path d="M200 1400 C300 1388 380 1408 470 1396 M600 1404 C690 1392 780 1410 880 1398" stroke="#fff" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/>
+    <ellipse cx="540" cy="1448" rx="340" ry="40" fill="${T.sand}"/></g></g></g>`);
+
+  /* couple */
+  const CW = 360, CH = Math.round(CW / .4776), cx = 540 - CW / 2, cy = 1444 - CH;
+  add(S, `<img src="photos/couple-cut.png" alt="" class="rise" style="--d:6.2s;left:${cx}px;top:${cy}px;width:${CW}px;height:${CH}px;filter:drop-shadow(0 10px 14px rgba(60,40,20,.28));-webkit-mask-image:linear-gradient(#000 90%,transparent 99%);mask-image:linear-gradient(#000 90%,transparent 99%)">`);
+  // feet blend: sand, foam and a few flowers in front
+  const fg = add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute"><g class="fade" style="--d:6.6s">
+    <g filter="url(#soft)"><ellipse cx="540" cy="1442" rx="170" ry="22" fill="${T.sand}" opacity=".95"/><ellipse cx="470" cy="1436" rx="70" ry="14" fill="#fff" opacity=".6"/><ellipse cx="620" cy="1440" rx="80" ry="14" fill="#fff" opacity=".6"/></g>
+    <path d="M400 1456 C450 1444 500 1462 550 1452 C600 1442 650 1460 700 1450" stroke="#fff" stroke-width="5" fill="none" opacity=".85" stroke-linecap="round"/></g></svg>`);
+  // /soft is defined inside the first svg's <defs>; duplicate filter here
+  fg.insertAdjacentHTML("afterbegin", `<defs><filter id="soft"><feGaussianBlur stdDeviation="7"/></filter></defs>`);
+
+  const vl = vine(L, 1, 1), vr = vine(R, 2, -1);
+  // the two vines meet in a few flowers at the feet
+  [[500, 1440, 26], [580, 1442, 26], [540, 1452, 20]].forEach(([x, y, r], i) => add(art, `<g class="pop" style="--d:${(7.1 + i * .15).toFixed(2)}s"><g transform="translate(${x} ${y})">${flower(r, i)}</g></g>`));
+
+  /* ---------- icons + captions + arrows (on the vines) ---------- */
+  const P = T.P;
+  const ICONS = [
+    // side, t, icon, scale, rot, lines
+    ["L", .05, "paint", .85, -12, ["her paintbrush"]],
+    ["L", .19, "bicycle", .8, 0, ["weekend rides"]],
+    ["L", .33, "pizza", .8, -14, ["our Sunday pizza"]],
+    ["L", .47, "charminar", .8, 0, ["where we met:", "Hyderabad"]],
+    ["R", .05, "controller", .8, 10, ["his controller"]],
+    ["R", .19, "racket", .72, 22, ["badminton dates"]],
+    ["R", .33, "laptop", .7, -6, ["two engineers"]],
+    ["R", .47, "needle", .78, 2, ["home now:", "Seattle"]],
+    ["R", .6, "burger", .78, 6, ["burger > everything"]]
+  ];
+  let k = 0;
+  const gI = add(art, `<g></g>`);
+  ICONS.forEach(([side, t, ic, sc2, rot, lines]) => {
+    const v = side === "L" ? vl : vr, pt = v.path.getPointAtLength(v.len * t);
+    const dly = 7.4 + k * .55; k++;
+    const ix = pt.x + (side === "L" ? -18 : 18), iy = pt.y;
+    add(gI, `<g class="pop" style="--d:${dly.toFixed(2)}s"><circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="40" fill="${T.paper}" opacity=".92"/><g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)}) rotate(${rot}) scale(${sc2})">${H.icons[ic](P, "i" + k)}</g></g>`);
+    const cxp = side === "L" ? ix - 64 : ix + 64, anchor = side === "L" ? "end" : "start";
+    add(gI, `<text class="fade" x="${cxp.toFixed(1)}" y="${(iy + 4).toFixed(1)}" text-anchor="${anchor}" font-family="'Caveat',cursive" font-weight="700" font-size="${lines.length > 1 ? 31 : 34}" fill="${T.txt}" style="--d:${(dly + .3).toFixed(2)}s">${lines.map((l, j) => `<tspan x="${cxp.toFixed(1)}" dy="${j ? 30 : (lines.length > 1 ? -8 : 0)}">${l.replace(/>/g, "&gt;")}</tspan>`).join("")}</text>`);
+    const ax0 = side === "L" ? cxp + 8 : cxp - 8, ax1 = side === "L" ? ix - 44 : ix + 44, ay1 = iy + 4;
+    const ay0 = iy + 12;
+    const d = `M${ax0.toFixed(1)} ${ay0} Q${((ax0 + ax1) / 2).toFixed(1)} ${(iy + 28).toFixed(1)} ${ax1.toFixed(1)} ${ay1.toFixed(1)}`;
+    add(gI, `<path d="${d}" fill="none" stroke="${T.txt}" stroke-width="2.4" stroke-linecap="round" pathLength="1" class="draw" style="--d:${(dly + .45).toFixed(2)}s;--len:.4s"/>`);
+    const dir = side === "L" ? 1 : -1;
+    add(gI, `<path d="M${(ax1 - dir * 11).toFixed(1)} ${(ay1 + 8).toFixed(1)} L${ax1.toFixed(1)} ${ay1.toFixed(1)} L${(ax1 - dir * 12).toFixed(1)} ${(ay1 - 6).toFixed(1)}" fill="none" stroke="${T.txt}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="fade" style="--d:${(dly + .8).toFixed(2)}s"/>`);
+  });
+
+  /* ---------- date emblem ---------- */
+  const D0 = 12.2;
+  add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute">
+    <ellipse cx="540" cy="1590" rx="270" ry="84" fill="none" stroke="${T.g[1]}" stroke-width="3" pathLength="1" class="draw" style="--d:${D0}s;--len:1.4s"/>
+    <ellipse cx="540" cy="1590" rx="258" ry="72" fill="none" stroke="${T.g[0]}" stroke-width="1.5" pathLength="1" class="draw" style="--d:${D0 + .3}s;--len:1.4s"/></svg>`);
+  add(S, `<div class="fade" style="--d:${D0 + 1}s;left:0;width:1080px;text-align:center;top:1532px;font:700 100px/1.1 'Cormorant Garamond',serif"><span class="gold">11 · 12</span></div>`);
+  add(S, `<div class="fade" style="--d:${D0 + 1.4}s;left:0;width:1080px;text-align:center;top:1698px;font:600 42px 'Cormorant Garamond',serif;letter-spacing:.42em;padding-left:.42em;color:${T.txt}">FEBRUARY 2027</div>`);
+  add(S, `<div class="fade" style="--d:${D0 + 1.8}s;left:0;width:1080px;text-align:center;top:1766px;font:500 22px 'DM Sans',sans-serif;letter-spacing:.24em;padding-left:.24em;color:${T.txt}">ROYAL PEPPER HOTELS &amp; RESORTS · KATHUWAS, HARYANA</div>`);
+  add(S, `<div class="fade" style="--d:${D0 + 2.2}s;left:0;width:1080px;text-align:center;top:1830px;font:700 38px 'Caveat',cursive;color:${T.txt}">from Hyderabad to Seattle to forever &#9825;</div>`);
+
+  /* ---------- falling petals ---------- */
+  const pet = add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute;pointer-events:none"></svg>`);
+  for (let i = 0; i < 22; i++) {
+    const x = (i * 101 + 30) % 1040, s = .8 + (i % 5) * .18;
+    add(pet, `<g transform="translate(${x} 0)"><g class="petal" style="--d:${(8 + (i % 9) * .62).toFixed(2)}s;--t:${(6 + (i % 4)).toFixed(1)}s;--dx:${(i % 2 ? 1 : -1) * (30 + (i * 11) % 80)}px"><path d="M0 -13 C10 -6 10 7 0 13 C-10 7 -10 -6 0 -13Z" transform="scale(${s.toFixed(2)})" fill="${T.pet}" stroke="${T.rim}" stroke-width=".8" opacity=".95"/></g></g>`);
+  }
+
+  window.__seek = (sec) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = sec * 1000; });
+  window.__ready = false;
+  const imgs = [...document.images].map((im) => (im.decode ? im.decode().catch(() => {}) : 0));
+  Promise.all([document.fonts.ready, ...imgs]).then(() => setTimeout(() => {
+    const t = q.get("t"); if (t != null) window.__seek(parseFloat(t));
+    window.__ready = true;
+  }, 600));
+})();
+</script>
+</body></html>

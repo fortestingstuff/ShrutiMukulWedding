@@ -1,0 +1,79 @@
+/* Styles for lib/extras.js. Each concept page can re-skin these variables on .x-wrap or a parent. */
+.x-wrap {
+  --x-bg: #fbf4e6; --x-ink: #3a2a22; --x-muted: #7a6656; --x-accent: #7d2238; --x-accent2: #c9952b;
+  --x-card: #fffdf8; --x-line: rgba(58, 42, 34, .14); --x-radius: 14px;
+  --x-font-display: "Playfair Display", Georgia, serif; --x-font-body: "Inter", system-ui, sans-serif;
+  color: var(--x-ink); font-family: var(--x-font-body); max-width: 100%;
+}
+.x-wrap *, .x-wrap *::before, .x-wrap *::after { box-sizing: border-box; }
+.x-h { margin: 0 0 12px; font: 700 clamp(1.3rem, 4vw, 1.8rem)/1.2 var(--x-font-display); color: var(--x-accent); }
+.x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.x-btn { appearance: none; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer;
+  font: 600 .95rem var(--x-font-body); background: var(--x-accent); color: #fff; transition: transform .15s, filter .15s; }
+.x-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.x-btn:focus-visible, .x-tabs [role="tab"]:focus-visible, .x-team input:focus-visible + span, .x-input:focus-visible, .x-check input:focus-visible {
+  outline: 3px solid var(--x-accent2); outline-offset: 3px; }
+.x-ghost { background: transparent; color: var(--x-accent); box-shadow: inset 0 0 0 2px var(--x-accent); }
+
+/* Scratch card */
+.x-sc-card { position: relative; aspect-ratio: 16 / 9; min-height: 180px; border-radius: var(--x-radius); overflow: hidden;
+  background: var(--x-card); box-shadow: 0 12px 30px rgba(0,0,0,.14), inset 0 0 0 1px var(--x-line); }
+.x-sc-reveal { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 16px;
+  background: radial-gradient(circle at 50% 40%, var(--x-card), var(--x-bg)); }
+.x-sc-reveal p { margin: 0; }
+.x-sc-kicker { font: 600 .8rem var(--x-font-body); letter-spacing: .25em; text-transform: uppercase; color: var(--x-accent2); }
+.x-sc-big { font: 700 clamp(1.5rem, 6vw, 2.6rem)/1.15 var(--x-font-display); color: var(--x-accent); margin: 6px 0 !important; }
+.x-sc-small { color: var(--x-muted); }
+.x-sc-foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .7s; }
+.x-revealed .x-sc-foil { opacity: 0; pointer-events: none; }
+.x-revealed .x-sc-big { animation: xPop .6s ease both; }
+.x-sc-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; }
+.x-sc-hint { color: var(--x-muted); font-size: .92rem; }
+@keyframes xPop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Dress planner */
+.x-note { margin: -4px 0 12px; font-size: .88rem; color: var(--x-muted); font-style: italic; }
+.x-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.x-tabs [role="tab"] { appearance: none; border: 0; cursor: pointer; padding: 9px 16px; min-height: 44px; border-radius: 999px;
+  font: 600 .92rem var(--x-font-body); background: var(--x-card); color: var(--x-ink); box-shadow: inset 0 0 0 1px var(--x-line); }
+.x-tabs [aria-selected="true"] { background: var(--x-accent); color: #fff; box-shadow: none; }
+.x-day { margin: 0 0 10px; font-weight: 600; color: var(--x-muted); }
+.x-looks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+.x-look { position: relative; padding: 16px; border-radius: var(--x-radius); background: var(--x-card); overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0,0,0,.08), inset 0 0 0 1px var(--x-line); }
+.x-look::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.x-look-h { display: flex; gap: 10px; align-items: center; }
+.x-look-h b { font: 700 1.2rem var(--x-font-display); }
+.x-ic { font-size: 1.6rem; }
+.x-hi { color: var(--x-muted); }
+.x-dresscode { font-size: .85rem; color: var(--x-muted); }
+.x-swatches { display: flex; gap: 8px; margin: 12px 0; }
+.x-sw { flex: 1; height: 38px; border-radius: 8px; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12);
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.14) 0 4px, transparent 4px 9px) !important; }
+.x-sw i { position: absolute; right: 6px; bottom: 3px; font: 500 .66rem var(--x-font-body); font-style: normal; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.x-who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.x-who > div { display: flex; gap: 8px; align-items: flex-start; }
+.x-who svg { width: 34px; flex: none; }
+.x-who p { margin: 0; font-size: .88rem; line-height: 1.4; }
+.x-who b { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--x-accent2); }
+.x-avoid { margin: 10px 0 0; font-size: .85rem; color: var(--x-muted); }
+.x-check { display: inline-flex; gap: 8px; align-items: center; margin-top: 10px; font-size: .9rem; cursor: pointer; min-height: 32px; }
+.x-check input { width: 18px; height: 18px; accent-color: var(--x-accent); }
+
+/* Badges */
+.x-bg-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); align-items: center; }
+.x-bg-form fieldset { border: 0; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.x-bg-form legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.x-team { position: relative; display: block; cursor: pointer; }
+.x-team input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.x-team span { display: block; padding: 10px 14px; border-radius: 12px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line); font-weight: 600; transition: background .2s, color .2s; }
+.x-team small { display: block; font-weight: 400; font-size: .8rem; color: var(--x-muted); }
+.x-team input:checked + span { background: linear-gradient(120deg, var(--c1), var(--c2)); color: #fff; box-shadow: none; }
+.x-team input:checked + span small { color: rgba(255,255,255,.85); }
+.x-field { display: block; font-weight: 600; margin-bottom: 6px; }
+.x-input { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-ink); font: inherit; }
+.x-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.x-bg-fig { margin: 0; position: relative; }
+.x-bg-fig canvas { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 1; margin: 0 auto; }
+@media (max-width: 640px) { .x-bg-grid { grid-template-columns: 1fr; } .x-bg-fig { order: -1; } .x-bg-fig canvas { max-width: 240px; } }
+@media (prefers-reduced-motion: reduce) { .x-sc-foil { transition: none; } .x-revealed .x-sc-big { animation: none; } .x-btn { transition: none; } }

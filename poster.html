@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Save the Date posters</title>
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<!-- ?p=1..6  &fmt=story (1080x1920) | post (1080x1080) | portrait (1080x1350) -->
+
+<!-- 1. Kesar Arch -->
+<section class="poster p1" data-id="1">
+  <div class="p1-frame">
+    <div class="p1-top">
+      <span class="p1-kicker">SAVE THE DATE</span>
+      <span class="p1-hi">तारीख़ पक्की!</span>
+    </div>
+    <div class="p1-arch"><img src="assets/logos/hindi-kesar.png" alt="Mukul and Shruti monogram"></div>
+    <div class="p1-date">11 &middot; 12 <em>February</em> 2027</div>
+    <div class="p1-place">Royal Pepper Hotels &amp; Resorts<br>Kathuwas, Haryana</div>
+    <div class="p1-foot">Invitation to follow &#10048;</div>
+  </div>
+</section>
+
+<!-- 2. Three Frames -->
+<section class="poster p2" data-id="2">
+  <div class="p2-script">Save the Date</div>
+  <div class="p2-row">
+    <div class="p2-ph" style="--img:url(photos/6993.jpg)"><b>11&ndash;12</b></div>
+    <div class="p2-ph" style="--img:url(photos/6987.jpg)"><b>02</b></div>
+    <div class="p2-ph" style="--img:url(photos/6962.jpg)"><b>27</b></div>
+  </div>
+  <div class="p2-small">FOR THE WEDDING OF</div>
+  <div class="p2-names">Mukul &amp; Shruti</div>
+  <div class="p2-place">Royal Pepper Hotels &amp; Resorts &middot; Kathuwas, Haryana</div>
+</section>
+
+<!-- 3. Scooter Couple -->
+<section class="poster p3" data-id="3">
+  <div class="p3-sun"></div>
+  <div class="p3-kicker">Save the Date</div>
+  <div class="p3-hi">शुभ विवाह</div>
+  <img class="p3-img" src="assets/logos/scooter.png" alt="Mukul and Shruti on a scooter">
+  <div class="p3-date"><span>11 &amp; 12</span> FEB 2027</div>
+  <div class="p3-names">Mukul <i>&hearts;</i> Shruti</div>
+  <div class="p3-place">Royal Pepper, Kathuwas, Haryana</div>
+</section>
+
+<!-- 4. Call It... -->
+<section class="poster p4" data-id="4">
+  <div class="p4-small">Don&rsquo;t call it</div>
+  <div class="p4-strike">Save the Date</div>
+  <div class="p4-call">Call it</div>
+  <div class="p4-big">Deploy to<br>Forever</div>
+  <div class="p4-ph"><img src="photos/6979.jpg" alt=""></div>
+  <div class="p4-code"><span>$</span> git merge mukul shruti &mdash;&mdash;forever</div>
+  <div class="p4-date">11 &middot; 12 FEB 2027</div>
+  <div class="p4-place">Royal Pepper Hotels &amp; Resorts, Kathuwas, Haryana</div>
+</section>
+
+<!-- 5. Moon Night -->
+<section class="poster p5" data-id="5">
+  <div class="p5-stars"></div>
+  <div class="p5-kicker">SAVE THE DATE</div>
+  <div class="p5-moon"><img src="photos/6987.jpg" alt=""></div>
+  <div class="p5-names">Mukul <i>&amp;</i> Shruti</div>
+  <div class="p5-line">are getting married</div>
+  <div class="p5-date">11 &middot; 12 February 2027</div>
+  <div class="p5-place">Royal Pepper Hotels &amp; Resorts &middot; Kathuwas, Haryana</div>
+</section>
+
+<!-- 6. Polaroid -->
+<section class="poster p6" data-id="6">
+  <div class="p6-band top"></div>
+  <div class="p6-kicker">Save the Date</div>
+  <div class="p6-polaroid">
+    <i class="tape"></i>
+    <img src="photos/6995.jpg" alt="">
+    <div class="p6-cap">we said yes &hearts;</div>
+  </div>
+  <div class="p6-names">Mukul &amp; Shruti</div>
+  <div class="p6-date">11 &middot; 12 February 2027</div>
+  <div class="p6-place">Royal Pepper Hotels &amp; Resorts, Kathuwas, Haryana</div>
+  <div class="p6-band bot"></div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const id = q.get("p") || "1", fmt = q.get("fmt") || "story";
+  document.body.className = "fmt-" + fmt;
+  document.querySelectorAll(".poster").forEach((s) => { s.hidden = s.dataset.id !== id; });
+</script>
+</body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Save the Date · photo-led posters</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Italiana&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&family=Anton&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+  .p { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .p > * { position: absolute; }
+  .bg { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .grain { inset: -20px; width: 1120px; height: 1960px; pointer-events: none; mix-blend-mode: overlay; opacity: .35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .paperg { inset: -20px; width: 1120px; height: 1960px; pointer-events: none; mix-blend-mode: multiply; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .07' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .44  0 0 0 0 .36  0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .c { left: 0; width: 1080px; text-align: center; }
+  .sp { letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search), D = q.get("d") || "1";
+const ph = (n) => `photos/hd/${n}.jpg`;
+const P = {
+/* 1. Full-bleed editorial: garden walk, big italic serif */
+1: `<div class="p">
+  <img class="bg" src="${ph(6993)}" style="object-position:50% 40%;filter:saturate(.9) contrast(1.04)">
+  <div style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 56%,rgba(0,0,0,.62) 100%)"></div>
+  <div class="c sp" style="top:120px;font:500 30px 'DM Sans';color:#fff">Save the date</div>
+  <div class="c" style="top:1330px;font:italic 400 196px/0.9 'Instrument Serif';color:#fff">Mukul<br><span style="font-size:120px">&amp;</span> Shruti</div>
+  <div style="left:80px;right:80px;top:1730px;height:1px;background:rgba(255,255,255,.7)"></div>
+  <div style="left:80px;top:1756px;font:500 30px 'DM Sans';color:#fff;letter-spacing:.2em">11 — 12.02.2027</div>
+  <div style="right:80px;top:1756px;font:500 24px 'DM Sans';color:#fff;letter-spacing:.2em;text-align:right">ROYAL PEPPER<br><span style="opacity:.75">KATHUWAS, HARYANA</span></div>
+  <div class="grain"></div></div>`,
+
+/* 2. Black & white with huge script across */
+2: `<div class="p">
+  <img class="bg" src="${ph(6995)}" style="object-position:50% 30%;filter:grayscale(1) contrast(1.12) brightness(.96)">
+  <div style="inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.45) 100%)"></div>
+  <div class="c" style="top:150px;font:400 210px/1 'Pinyon Script';color:#fff;transform:rotate(-6deg);text-shadow:0 4px 30px rgba(0,0,0,.3)">Save the Date</div>
+  <div class="c sp" style="top:1660px;font:500 34px 'DM Sans';color:#fff">Mukul &amp; Shruti</div>
+  <div class="c sp" style="top:1722px;font:400 28px 'DM Sans';color:#fff;opacity:.9">11 · 12 February 2027</div>
+  <div class="c sp" style="top:1780px;font:400 20px 'DM Sans';color:#fff;opacity:.7">Royal Pepper Hotels &amp; Resorts · Kathuwas, Haryana</div>
+  <div style="inset:40px;border:1.5px solid rgba(255,255,255,.75)"></div>
+  <div class="grain" style="opacity:.45"></div></div>`,
+
+/* 3. Envelope flat-lay: card with photo, wax seal, vellum, ribbon */
+3: `<div class="p" style="background:#cfc4b6">
+  <div style="inset:0;background:radial-gradient(ellipse at 40% 30%,#ddd3c5,#bdb1a2 80%)"></div>
+  <div style="left:120px;top:1060px;width:860px;height:600px;background:#7f8d72;transform:rotate(-7deg);box-shadow:0 30px 50px rgba(40,30,20,.35);border-radius:6px"></div>
+  <div style="left:120px;top:1060px;width:860px;height:600px;transform:rotate(-7deg);overflow:hidden;border-radius:6px"><div style="position:absolute;left:0;top:0;width:860px;height:300px;background:#8e9c80;clip-path:polygon(0 0,100% 0,50% 100%)"></div></div>
+  <div style="left:250px;top:300px;width:600px;height:1040px;background:#fbf8f2;transform:rotate(3deg);box-shadow:0 30px 60px rgba(40,30,20,.35);padding:44px">
+    <img src="${ph(6987)}" style="position:static;display:block;width:512px;height:640px;object-fit:cover;object-position:50% 30%">
+    <div style="text-align:center;margin-top:34px;font:400 92px/1 'Pinyon Script';color:#3a3a2e">Save the Date</div>
+    <div style="text-align:center;margin-top:20px;font:500 22px 'DM Sans';letter-spacing:.36em;color:#5a5a4a">MUKUL &amp; SHRUTI</div>
+    <div style="text-align:center;margin-top:12px;font:italic 500 30px 'Cormorant Garamond';color:#5a5a4a">11 &amp; 12 February 2027 · Kathuwas, Haryana</div>
+  </div>
+  <div style="left:640px;top:140px;width:340px;height:440px;background:rgba(255,255,255,.42);backdrop-filter:blur(3px);transform:rotate(12deg);box-shadow:0 10px 30px rgba(40,30,20,.15);border:1px solid rgba(255,255,255,.7)"></div>
+  <div style="left:-40px;top:1500px;width:1200px;height:46px;background:linear-gradient(#b3926b,#9c7a54);transform:rotate(-14deg);box-shadow:0 8px 14px rgba(40,20,10,.3)"></div>
+  <div style="left:700px;top:1240px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efe7d8,#d8ccb4 55%,#b8a98c);box-shadow:0 14px 22px rgba(40,30,20,.4),inset 0 -8px 14px rgba(0,0,0,.18);display:grid;place-items:center">
+    <div style="position:absolute;inset:18px;border-radius:50%;border:2px solid rgba(120,100,70,.35)"></div>
+    <div style="position:static;font:italic 400 78px 'Instrument Serif';color:#8a7a5a;text-shadow:0 2px 0 rgba(255,255,255,.6)">M&amp;S</div></div>
+  <div class="paperg"></div></div>`,
+
+/* 4. Photo booth strip on linen */
+4: `<div class="p" style="background:#ece4d8">
+  <div style="inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.02) 0 2px,transparent 2px 6px),repeating-linear-gradient(0deg,rgba(0,0,0,.02) 0 2px,transparent 2px 6px)"></div>
+  <div style="left:150px;top:200px;width:380px;height:1500px;background:#fff;padding:26px 26px 0;box-shadow:0 30px 50px rgba(40,30,20,.3);transform:rotate(-4deg)">
+    ${[6987, 6986, 6962, 6977].map((n) => `<img src="${ph(n)}" style="position:static;display:block;width:328px;height:300px;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.1);margin-bottom:22px">`).join("")}
+    <div style="position:static;text-align:center;font:400 22px 'Space Mono';color:#333;letter-spacing:.2em">11.02.2027</div></div>
+  <div style="left:600px;top:420px;width:400px;font:400 150px/0.92 'Pinyon Script';color:#2e2a26">Save<br>the<br>Date</div>
+  <div style="left:610px;top:980px;width:380px;font:700 52px/1.15 'Caveat';color:#b4503c;transform:rotate(-4deg)">we said yes!<br>now come<br>dance with us ♡</div>
+  <div style="left:610px;top:1330px;width:380px;font:500 26px/1.6 'DM Sans';letter-spacing:.24em;color:#2e2a26">MUKUL &amp; SHRUTI<br>11 — 12 FEB 2027<br><span style="font-size:20px;opacity:.7">ROYAL PEPPER<br>KATHUWAS, HARYANA</span></div>
+  <div style="left:290px;top:170px;width:140px;height:46px;background:rgba(240,225,190,.8);transform:rotate(3deg)"></div>
+  <div class="paperg"></div></div>`,
+
+/* 5. Magazine cover */
+5: `<div class="p">
+  <img class="bg" src="${ph(6986)}" style="object-position:50% 10%;filter:contrast(1.05);top:120px;height:1800px">
+  <div style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,0) 60%,rgba(0,0,0,.55))"></div>
+  <div class="c" style="top:50px;font:400 236px/1 'Italiana';color:#fff;letter-spacing:.02em;mix-blend-mode:normal;text-shadow:0 2px 20px rgba(0,0,0,.15)">FOREVER</div>
+  <div style="left:60px;top:330px;font:500 22px 'DM Sans';color:#fff;letter-spacing:.3em">THE WEDDING ISSUE · Nº 2027</div>
+  <div style="left:60px;top:1300px;width:520px;font:italic 400 50px/1.05 'Instrument Serif';color:#fff">The couple who met at work</div>
+  <div style="left:60px;top:1414px;width:520px;font:500 22px/1.5 'DM Sans';color:#fff;letter-spacing:.06em">From Hyderabad desks to a Seattle home</div>
+  <div style="left:60px;top:1500px;font:700 150px/0.9 'Bodoni Moda';color:#fff">SAVE<br><i style="font-weight:400">the</i> DATE</div>
+  <div style="left:60px;top:1800px;font:500 26px 'DM Sans';color:#fff;letter-spacing:.24em">MUKUL &amp; SHRUTI · 11–12.02.27 · KATHUWAS, HARYANA</div>
+  <div class="grain" style="opacity:.25"></div></div>`,
+
+/* 6. Swiss split: photo top, colour block with oversized date */
+6: `<div class="p" style="background:#b84a33">
+  <img src="${ph(6962)}" style="left:0;top:0;width:1080px;height:1100px;object-fit:cover;object-position:50% 22%">
+  <div style="left:60px;top:1150px;font:400 300px/0.82 'Anton';color:#f3e7d6;letter-spacing:-.01em">11.12<br>02.27</div
+  ><div style="left:60px;top:1700px;font:italic 400 70px 'Instrument Serif';color:#f3e7d6">save the date</div>
+  <div style="right:60px;top:1712px;text-align:right;font:500 22px/1.6 'DM Sans';letter-spacing:.24em;color:#f3e7d6">MUKUL &amp; SHRUTI<br><span style="opacity:.8">KATHUWAS, HARYANA</span></div>
+  <div class="grain" style="opacity:.2"></div></div>`,
+
+/* 7. Moon: mark the date circled */
+7: `<div class="p" style="background:#0d0f14">
+  <img class="bg" src="${ph(6979)}" style="object-position:50% 50%;filter:brightness(.95) contrast(1.05);transform:scale(1.02)">
+  <div style="inset:0;background:linear-gradient(180deg,rgba(8,10,16,.75) 0%,rgba(8,10,16,0) 28%,rgba(8,10,16,0) 62%,rgba(8,10,16,.85) 100%)"></div>
+  <div class="c" style="top:130px;font:italic 400 140px/1 'Instrument Serif';color:#fff">over the moon</div>
+  <div class="c sp" style="top:290px;font:500 26px 'DM Sans';color:#e9dcc0">to share our date</div>
+  <div class="c" style="top:1500px;font:400 170px/1 'Bodoni Moda';color:#fff">11·12</div>
+  <svg style="left:290px;top:1470px;transform:scale(.78);transform-origin:50% 50%" width="640" height="300" viewBox="0 0 640 300"><path d="M90 60 C 20 120 60 250 320 258 C 600 266 640 120 560 60 C 490 10 220 10 120 52" fill="none" stroke="#e9dcc0" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="c sp" style="top:1720px;font:500 34px 'DM Sans';color:#e9dcc0">February 2027</div>
+  <div class="c sp" style="top:1786px;font:400 22px 'DM Sans';color:#fff;opacity:.8">Mukul &amp; Shruti · Royal Pepper, Kathuwas</div>
+  <div class="grain" style="opacity:.3"></div></div>`,
+
+/* 8. Arch window photo on sage with gold type */
+8: `<div class="p" style="background:#e9e4d8">
+  <div style="left:190px;top:330px;width:700px;height:1000px;border-radius:350px 350px 0 0;overflow:hidden;box-shadow:0 30px 60px rgba(60,50,30,.18)"><img src="${ph(6993)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></div>
+  <div style="left:160px;top:300px;width:760px;height:1060px;border-radius:380px 380px 0 0;border:2px solid #b49a62;border-bottom:0"></div>
+  <div class="c sp" style="top:150px;font:500 28px 'DM Sans';color:#7a6a46">Save the date</div>
+  <div class="c" style="top:1400px;font:400 150px/1 'Pinyon Script';color:#7a6a46">Mukul &amp; Shruti</div>
+  <div class="c" style="top:1600px;font:500 64px 'Cormorant Garamond';color:#3e3a2e;letter-spacing:.06em">11 · 12 · 2027</div>
+  <div class="c sp" style="top:1700px;font:500 24px 'DM Sans';color:#7a6a46">February</div>
+  <div class="c sp" style="top:1770px;font:400 20px 'DM Sans';color:#7a6a46;opacity:.8">Royal Pepper Hotels &amp; Resorts · Kathuwas, Haryana</div>
+  <div class="paperg"></div></div>`
+};
+document.getElementById("root").innerHTML = P[D] || P[1];
+</script>
+</body></html>

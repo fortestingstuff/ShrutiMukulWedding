@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Save the Date · scribble doodle posters</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+  .p { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .p > * { position: absolute; }
+  .bg { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .t { font-family: 'Gochi Hand', cursive; color: #fff; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  svg.d { left: 0; top: 0; filter: drop-shadow(0 2px 5px rgba(0,0,0,.28)); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search), V = q.get("v") || "1";
+const ph = (n) => `photos/new-edit/n${n}.jpg`;
+const W = "#fff";
+
+/* ---------- doodle library (white marker, cartoon style) ---------- */
+const g = (x, y, s, r, inner) => `<g transform="translate(${x} ${y}) rotate(${r || 0}) scale(${s || 1})">${inner}</g>`;
+const DOO = {
+  heart: (f) => `<path d="M0 12 C-26 -10 -18 -34 0 -22 C18 -34 26 -10 0 12Z" ${f ? `fill="${f}"` : ""}/>`,
+  spark: () => `<path d="M0 -26 C3 -6 6 -3 26 0 C6 3 3 6 0 26 C-3 6 -6 3 -26 0 C-6 -3 -3 -6 0 -26Z"/>`,
+  star: () => `<path d="M0 -28 L8 -8 L28 -6 L12 8 L18 28 L0 16 L-18 28 L-12 8 L-28 -6 L-8 -8Z"/>`,
+  crown: () => `<path d="M-50 20 L-46 -24 L-24 0 L0 -36 L24 0 L46 -24 L50 20Z"/><path d="M-50 20 H50"/><circle cx="0" cy="-42" r="5"/><circle cx="-47" cy="-30" r="4"/><circle cx="47" cy="-30" r="4"/>`,
+  sun: () => `<circle r="44"/><path d="M-14 -6 v4 M14 -6 v4 M-16 12 C-6 22 6 22 16 12"/>` + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M0 -62 V-84" transform="rotate(${a})"/>`).join(""),
+  cloud: () => `<path d="M-60 20 C-80 20 -80 -10 -56 -10 C-56 -36 -20 -40 -10 -20 C0 -44 44 -40 44 -12 C70 -14 72 20 50 20Z"/>`,
+  note: () => `<path d="M0 0 V-46 L26 -54 V-10"/><ellipse cx="-8" cy="2" rx="10" ry="8" fill="${W}"/><ellipse cx="18" cy="-8" rx="10" ry="8" fill="${W}"/>`,
+  note1: () => `<path d="M0 0 V-46 C10 -40 22 -36 24 -24"/><ellipse cx="-8" cy="2" rx="10" ry="8" fill="${W}"/>`,
+  flower: () => `<circle r="7" fill="${W}"/>` + [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-18" rx="9" ry="13" transform="rotate(${a})"/>`).join("") + `<path d="M0 26 V70 M0 52 C-14 44 -20 46 -24 40"/>`,
+  leaf: () => `<path d="M0 -30 C24 -20 26 14 0 30 C-26 14 -24 -20 0 -30Z M0 -26 V36"/>`,
+  maple: () => `<path d="M0 -34 L8 -14 L26 -20 L18 -2 L32 6 L12 10 L14 28 L0 18 L-14 28 L-12 10 L-32 6 L-18 -2 L-26 -20 L-8 -14Z M0 18 V42"/>`,
+  plane: () => `<path d="M-40 0 L36 -4 C46 -4 46 4 36 4 L-40 0Z M-4 -2 L-22 -30 L-10 -30 L14 -2 M-4 2 L-22 30 L-10 30 L14 2 M-34 -1 L-44 -16 L-36 -16 L-26 -1 M-34 1 L-44 16 L-36 16 L-26 1"/>`,
+  ring: () => `<circle cy="10" r="24"/><path d="M-12 -14 L0 -30 L12 -14 Z"/><path d="M-30 -40 l-8 -8 M0 -46 v-12 M30 -40 l8 -8"/>`,
+  suitcase: () => `<rect x="-30" y="-22" width="60" height="44" rx="8"/><path d="M-12 -22 v-10 h24 v10 M-30 -4 H30 M-18 22 v6 M18 22 v6"/>`,
+  needle: () => `<path d="M0 -90 V-74 M-34 -66 H34 C30 -56 -30 -56 -34 -66Z M-14 -56 L-6 60 M14 -56 L6 60 M-30 60 H30 M-10 0 H10"/>`,
+  brush: () => `<path d="M-30 30 L18 -18 M18 -18 L30 -30 C36 -36 42 -30 36 -24 L24 -12Z M-30 30 C-40 34 -44 44 -36 46 C-26 48 -24 38 -30 30"/><ellipse cx="-52" cy="-6" rx="34" ry="24"/><circle cx="-64" cy="-12" r="4" fill="${W}"/><circle cx="-48" cy="-18" r="4" fill="${W}"/>`,
+  pad: () => `<path d="M-46 -14 C-46 -26 -34 -26 -24 -22 H24 C34 -26 46 -26 46 -14 L52 18 C54 30 40 34 32 22 L22 8 H-22 L-32 22 C-40 34 -54 30 -52 18Z M-30 -8 v14 M-37 -1 h14"/><circle cx="26" cy="-6" r="4" fill="${W}"/><circle cx="34" cy="2" r="4" fill="${W}"/>`,
+  racket: () => `<ellipse cx="0" cy="-26" rx="22" ry="30"/><path d="M0 4 V46 M-14 -38 H14 M-20 -24 H20 M-14 -10 H14 M-8 -54 V2 M8 -54 V2"/><path d="M40 -44 l12 -16 l10 10 Z M46 -42 l-10 12"/>`,
+  pizza: () => `<path d="M-30 -30 C0 -44 30 -30 30 -30 L0 40Z M-24 -26 C0 -36 24 -26 24 -26"/><circle cx="-6" cy="-12" r="5" fill="${W}"/><circle cx="8" cy="4" r="5" fill="${W}"/>`,
+  burger: () => `<path d="M-36 -6 C-36 -34 36 -34 36 -6Z M-40 4 C-26 12 -14 -2 0 6 C14 -2 26 12 40 4 M-38 14 H38 M-36 22 C-36 34 36 34 36 22Z"/><path d="M-14 -20 l2 -3 M4 -24 l2 -3 M16 -18 l2 -3"/>`,
+  laptop: () => `<rect x="-34" y="-30" width="68" height="44" rx="4"/><path d="M-46 22 H46 L38 14 H-38Z M-12 -14 l-8 6 l8 6 M12 -14 l8 6 l-8 6"/>`,
+  glasses: () => `<path d="M-30 30 L-18 -18 L-2 -14 L-14 34Z M-24 8 L-8 12 M30 30 L18 -18 L2 -14 L14 34Z M24 8 L8 12 M-18 -30 l-6 -12 M0 -34 v-12 M18 -30 l6 -12"/>`,
+  arrow: (d) => `<path d="${d}"/>`,
+  dash: (d) => `<path d="${d}" stroke-dasharray="4 18"/>`,
+  motion: () => `<path d="M0 0 H-60 M6 22 H-46 M0 44 H-60"/>`,
+  bubble: () => `<path d="M-90 -50 H90 C110 -50 110 30 90 30 H-30 L-56 58 L-46 30 H-90 C-110 30 -110 -50 -90 -50Z"/>`,
+  swirl: () => `<path d="M-60 0 C-60 -50 60 -50 60 0 C60 40 -30 40 -30 6 C-30 -14 20 -14 20 4"/><path d="M20 4 l-14 -8 M20 4 l2 -16"/>`,
+  tick: () => `<path d="M-18 0 L-4 14 L22 -16"/>`
+};
+const arrowHead = (x, y, ang) => `<path d="M${x} ${y} l${(-26 * Math.cos(ang - .5)).toFixed(1)} ${(-26 * Math.sin(ang - .5)).toFixed(1)} M${x} ${y} l${(-26 * Math.cos(ang + .5)).toFixed(1)} ${(-26 * Math.sin(ang + .5)).toFixed(1)}"/>`;
+const arr = (x0, y0, cx, cy, x1, y1) => `<path d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}"/>` + arrowHead(x1, y1, Math.atan2(y1 - cy, x1 - cx));
+const svg = (inner, sw) => `<svg class="d" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="${W}" stroke-width="${sw || 7}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const txt = (x, y, size, r, html, extra) => `<div class="t" style="left:${x}px;top:${y}px;font-size:${size}px;line-height:1;transform:rotate(${r}deg);${extra || ""}">${html}</div>`;
+const shade = (a, b) => `<div style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,${a}),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 66%,rgba(0,0,0,${b}))"></div>`;
+const footer = (y) => txt(70, y, 92, -3, "11 + 12 feb 2027") + txt(80, y + 118, 50, -3, "royal pepper, kathuwas, haryana<br>— mukul &amp; shruti ♡", "line-height:1.15");
+
+const P = {
+/* 1. original scribble, circle removed */
+1: `<div class="p"><img class="bg" src="${ph(21)}">${shade(.25, .35)}
+  ${svg(arr(780, 530, 760, 640, 690, 720) + arr(250, 1380, 320, 1440, 410, 1430) + g(860, 1220, 1, 0, DOO.heart()) + `<path d="M140 300 l20 40 l40 -60 M120 380 h120"/>`)}
+  ${txt(760, 450, 66, -8, "her!")}${txt(90, 1290, 66, -6, "him!")}
+  ${txt(70, 90, 150, -4, "save<br>the date!!", "line-height:.95")}${footer(1560)}</div>`,
+
+/* 2. jump hug, full cartoon party */
+2: `<div class="p"><img class="bg" src="${ph(21)}">${shade(.25, .4)}
+  ${svg(
+    g(560, 700, 1.1, -10, DOO.crown()) +
+    g(910, 240, 1, 0, DOO.sun()) + g(130, 560, 1.1, 0, DOO.cloud()) +
+    g(300, 640, 1, 0, DOO.spark()) + g(820, 620, .8, 0, DOO.spark()) + g(420, 520, .6, 0, DOO.star()) +
+    g(690, 640, .9, -15, DOO.heart()) + g(760, 560, .6, 10, DOO.heart()) + g(820, 480, .45, -5, DOO.heart(W)) +
+    g(240, 1280, 1, 0, DOO.motion()) +
+    g(860, 1520, 1, 0, DOO.flower()) + g(960, 1560, .8, 0, DOO.flower()) + g(990, 1290, .8, 0, DOO.flower()) +
+    arr(780, 1020, 740, 920, 700, 860) + arr(200, 1100, 230, 1000, 320, 980) +
+    g(860, 870, 1, 0, DOO.bubble()))}
+  ${txt(790, 840, 62, 0, "yay!!")}
+  ${txt(800, 1040, 54, -6, "him, lifting")}${txt(90, 1110, 54, 6, "her,<br>flying", "line-height:1")}
+  ${txt(70, 90, 140, -4, "save<br>the date!!", "line-height:.95")}${footer(1600)}</div>`,
+
+/* 3. twirl under the Needle, dance doodles */
+3: `<div class="p"><img class="bg" src="${ph(23)}">${shade(.2, .4)}
+  ${svg(
+    g(330, 1060, 1.3, 0, DOO.swirl()) +
+    g(200, 560, 1, -10, DOO.note()) + g(410, 520, .9, 12, DOO.note1()) + g(780, 600, 1, 8, DOO.note()) + g(130, 760, .8, 0, DOO.note1()) +
+    g(290, 640, .8, 0, DOO.spark()) + g(880, 760, .7, 0, DOO.spark()) + g(160, 1020, .6, 0, DOO.star()) + g(920, 980, .5, 0, DOO.star()) +
+    g(640, 650, .5, 20, DOO.heart(W)) + g(700, 600, .4, -10, DOO.heart()) +
+    g(860, 1480, 1, 0, DOO.glasses()) +
+    arr(880, 1180, 820, 1060, 720, 1000) + arr(150, 1250, 200, 1150, 290, 1100))}
+  ${txt(760, 1190, 58, -6, "him, smooth")}${txt(70, 1260, 58, 4, "her, twirling")}
+  ${txt(760, 1570, 54, -6, "cheers!")}
+  ${txt(70, 90, 130, -4, "save the date<br>&amp; save a dance!!", "line-height:1")}${footer(1600)}</div>`,
+
+/* 4. maple forehead touch, love + leaves */
+4: `<div class="p"><img class="bg" src="${ph(33)}">${shade(.15, .55)}
+  ${svg(
+    g(505, 760, .9, 0, DOO.heart()) + g(560, 660, .7, 12, DOO.heart(W)) + g(470, 590, .55, -10, DOO.heart()) + g(540, 520, .4, 0, DOO.heart(W)) +
+    g(160, 420, 1.2, 20, DOO.maple()) + g(900, 360, 1.1, -25, DOO.maple()) + g(140, 1120, 1, -30, DOO.maple()) + g(940, 1100, 1, 35, DOO.maple()) +
+    g(300, 260, .9, 0, DOO.spark()) + g(760, 300, .7, 0, DOO.spark()) + g(920, 700, .6, 0, DOO.star()) +
+    arr(260, 760, 310, 830, 380, 880) + arr(840, 640, 780, 720, 700, 790))}
+  ${txt(110, 680, 60, -6, "her")}${txt(840, 560, 60, 6, "him")}
+  ${txt(290, 120, 120, -3, "falling for you", "")}
+  ${txt(70, 1380, 140, -4, "save<br>the date!!", "line-height:.95")}${footer(1640)}</div>`,
+
+/* 5. walking hand in hand, the journey */
+5: `<div class="p"><img class="bg" src="${ph(16)}">${shade(.25, .5)}
+  ${svg(
+    `<path d="M130 520 C 300 420 520 480 640 400 C 760 320 860 360 960 300" stroke-dasharray="4 20"/>` +
+    g(980, 290, 1.1, -20, DOO.plane()) +
+    g(160, 1350, 1, -8, DOO.suitcase()) + g(505, 1260, .9, 0, DOO.ring()) +
+    g(860, 1430, .9, 0, DOO.spark()) + g(250, 760, .6, 0, DOO.spark()) + g(780, 760, .6, 0, DOO.star()) +
+    g(505, 1336, .5, 0, DOO.heart(W)) +
+    arr(160, 1060, 200, 980, 260, 930) + arr(920, 980, 880, 900, 800, 860))}
+  ${txt(100, 400, 58, -6, "HYD")}${txt(560, 300, 58, -6, "SEA")}${txt(860, 210, 58, -6, "HRY!")}
+  ${txt(70, 1070, 58, 4, "her")}${txt(880, 990, 58, -4, "him")}
+  ${txt(210, 1150, 52, -4, "+ the ring")}
+  ${txt(70, 80, 116, -3, "next stop:<br>forever", "line-height:1")}${footer(1600)}</div>`,
+
+/* 6. embrace under the Needle, hobby doodles */
+6: `<div class="p"><img class="bg" src="${ph(31)}">${shade(.2, .45)}
+  ${svg(
+    g(240, 300, 1.4, 0, DOO.brush()) + g(860, 300, 1.4, 0, DOO.pad()) +
+    g(200, 620, 1.4, 0, DOO.racket()) + g(880, 610, 1.4, 0, DOO.laptop()) +
+    g(200, 920, 1.4, 0, DOO.pizza()) + g(880, 910, 1.4, 0, DOO.burger()) +
+    g(520, 1190, .8, 0, DOO.heart(W)) + g(580, 1120, .55, 0, DOO.heart()) + g(470, 1080, .45, 0, DOO.heart()) +
+    arr(330, 1040, 380, 1120, 450, 1200) + arr(760, 1040, 700, 1120, 620, 1200))}
+  ${txt(80, 380, 50, -4, "her paintbrush")}${txt(740, 390, 50, 4, "his controller")}
+  ${txt(60, 720, 50, -4, "badminton dates")}${txt(750, 700, 50, 4, "two engineers")}
+  ${txt(100, 990, 50, -4, "sunday pizza")}${txt(760, 990, 50, 4, "burger &gt; all")}
+  ${txt(140, 100, 120, -3, "save the date!!")}${txt(380, 1240, 50, 0, "us ♡")}${footer(1600)}</div>`
+};
+document.getElementById("root").innerHTML = P[V] || P[1];
+</script>
+</body></html>

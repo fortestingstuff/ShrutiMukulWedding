@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukul &amp; Shruti · Pick a concept</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Cinzel:wght@500&family=Great+Vibes&family=Caveat:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lib/common.css">
+  <style>
+    body { background: #120c0e; color: #f4e9dc; font-family: Inter, sans-serif; min-height: 100vh;
+      background-image: radial-gradient(ellipse at 20% 0, #3a1220, transparent 55%), radial-gradient(ellipse at 90% 100%, #1d2a22, transparent 50%); }
+    header { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 40px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 50px 24px 10px; }
+    .logo { background: #fffaf3; border-radius: 50%; padding: 6px; box-shadow: 0 30px 80px rgba(201,162,74,.25); }
+    h1 { font-family: "Playfair Display", serif; font-style: italic; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0 0 10px; line-height: 1.05; }
+    h1 em { font-family: "Great Vibes", cursive; color: #c9a24a; font-style: normal; font-weight: 400; }
+    header p { color: #c9b8a8; line-height: 1.6; max-width: 560px; }
+    .logo-link { display: inline-block; margin-top: 10px; color: #e7c66b; font-weight: 600; text-underline-offset: 3px; }
+    .logo-link:focus-visible { outline: 2px solid #e7c66b; outline-offset: 3px; border-radius: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 1200px; margin: 30px auto 70px; padding: 0 24px; }
+    .c { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #1d1517; border: 1px solid #3a2a2e; border-radius: 20px; overflow: hidden;
+      transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s, border-color .35s; animation: up .8s ease both; animation-delay: calc(var(--i) * .12s + .2s); }
+    @keyframes up { from { opacity: 0; transform: translateY(30px); } }
+    .c:hover, .c:focus-visible { transform: translateY(-8px); box-shadow: 0 30px 70px rgba(0,0,0,.5); border-color: #c9a24a; }
+    .frame { position: relative; height: 420px; overflow: hidden; background: #000; }
+    .frame iframe { position: absolute; top: 0; left: 0; width: 250%; height: 250%; border: 0; transform: scale(.4); transform-origin: 0 0; pointer-events: none; }
+    .info { padding: 18px 20px 22px; }
+    .tag { font-family: Cinzel, serif; letter-spacing: .25em; font-size: .72rem; color: #c9a24a; }
+    .info h2 { margin: 6px 0; font-family: "Playfair Display", serif; font-size: 1.6rem; }
+    .info p { margin: 0; color: #bfae9f; font-size: .92rem; line-height: 1.55; }
+    .info ul { margin: 12px 0 0; padding-left: 18px; color: #d8c8b8; font-size: .86rem; line-height: 1.7; }
+    @media (max-width: 720px) { header { grid-template-columns: 1fr; text-align: center; } .logo { max-width: 260px; margin: 0 auto; } header p { margin: 0 auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" id="logo"></div>
+    <div>
+      <h1>Mukul <em>&amp;</em> Shruti</h1>
+      <p>Eleven interactive invitation concepts. Every one has the same events, venue, gallery, lovetags and a working RSVP. Tap one to try it full screen. <a class="logo-link" href="logos.html">See 8 more logo options →</a> <a class="logo-link" href="extras.html">Try the extras: scratch card, what to wear, team badges →</a></p>
+    </div>
+  </header>
+  <main class="grid" id="grid"></main>
+  <script src="config.js"></script>
+  <script src="lib/logo.js"></script>
+  <script>
+    document.getElementById("logo").innerHTML = MSLogo({ animate: true });
+    const CONCEPTS = [
+      { href: "shaadiflix.html", tag: "STREAMING", name: "SHAADIFLIX",
+        desc: "Your wedding as a hit series.",
+        bits: ["“Who's watching?” family profiles with personal greetings", "Ta-dum intro sting, autoplay hero, trailer player", "Episodes, Top 10 photos, cast, lovetags rows", "Personal links: ?p=dadri, ?p=patiala, ?p=friends"] },
+      { href: "devmode.html", tag: "FOR ENGINEERS", name: "MS Code",
+        desc: "The invite is a code editor. git merge shruti --into forever.",
+        bits: ["Boot terminal: npm run wedding", "Animated git graph of your love story", "Live terminal: help, rsvp, sudo dance…", "RSVP as a pull request"] },
+      { href: "journey.html", tag: "CINEMATIC", name: "The Journey",
+        desc: "A scroll story from Patiala and Charkhi Dadri to the mandap.",
+        bits: ["Animated illustrated monogram with petals", "Scroll-drawn map: Hyderabad → Seattle → home", "Parallax polaroids, flip-card rituals", "Wax-seal envelope that opens into the RSVP"] },
+      { href: "boarding.html", tag: "TRAVEL", name: "Air Shaadi",
+        desc: "Flight MS 2027, Seattle to Delhi. Gate: Mandap.",
+        bits: ["Paper boarding pass you tear open", "Split-flap departures board for every ritual", "Passport stamps that thump in, visa-photo gallery", "Check-in RSVP prints your own boarding pass"] },
+      { href: "quest.html", tag: "FOR GAMERS", name: "Shaadi Quest",
+        desc: "A pixel-art video game. Player 1 Mukul, Player 2 Shruti.",
+        bits: ["CRT boot and title screen, chiptune (sound off by default)", "Playable cycling level: Hyderabad → Seattle → mandap", "World map of rituals, achievements photo gallery", "Insert coin to RSVP"] },
+      { href: "chat.html", tag: "FAMILY GROUP", name: "ShaadiChat",
+        desc: "The invite arrives as a family group chat.",
+        bits: ["Messages type in live, ticks turn blue", "Patiala and Charkhi Dadri family threads", "Photo stories, voice note, event and venue cards", "“Are you coming?” poll opens the RSVP"] },
+      { href: "studio.html", tag: "FOR ARTISTS", name: "The Paint Studio",
+        desc: "A watercolor studio where the invite paints itself.",
+        bits: ["Names and monogram painted in by brush", "Photos turn from pencil sketch to color", "Paint palette of rituals, framed gallery wall", "Doodle a blessing on the easel and download it"] },
+      { href: "times.html", tag: "VINTAGE PRESS", name: "The Shaadi Times",
+        desc: "A special wedding edition newspaper lands at your door.",
+        bits: ["Folded paper unfolds in 3D into the front page", "Six pages: story features, event listings, classifieds", "Crossword built from your names and story", "Cut-out reply coupon RSVP with a RECEIVED stamp"] },
+      { href: "popup.html", tag: "STORYBOOK", name: "The Pop-up Book",
+        desc: "A 3D pop-up storybook with Phulkari patterns.",
+        bits: ["Hardcover opens, 18 pages turn in 3D", "Paper scenes pop up: Patiala, Charminar, Space Needle, mandap", "Pull-tab bicycle, lift-the-flaps, spinning event wheel", "Photo pocket and a paper-heart RSVP"] },
+      { href: "final.html", tag: "LIVE SPORTS", name: "The Mixed Doubles Final",
+        desc: "Your wedding as a live badminton final on TV.",
+        bits: ["Floodlights, LIVE bug, scoreboard countdown, news ticker", "Flip-over player cards for Team Patiala and Team Charkhi Dadri", "Playable rally unlocks your story highlights", "Get your tickets RSVP prints a stadium ticket"] },
+      { href: "stars.html", tag: "CELESTIAL", name: "Written in the Stars",
+        desc: "An interactive night sky. Your story as constellations.",
+        bits: ["Stars gather into an M & S constellation", "Connect the stars to unlock each chapter", "Rituals orbit like planets; name your own star", "Telescope photo gallery, Make a wish RSVP"] }
+    ];
+    const g = document.getElementById("grid");
+    CONCEPTS.forEach((c, i) => {
+      const a = document.createElement("a");
+      a.className = "c"; a.href = c.href; a.style.setProperty("--i", i);
+      a.innerHTML = `<div class="frame"><iframe loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+        <div class="info"><span class="tag"></span><h2></h2><p></p><ul></ul></div>`;
+      a.querySelector("iframe").src = c.href;
+      a.querySelector(".tag").textContent = c.tag;
+      a.querySelector("h2").textContent = c.name;
+      a.querySelector("p").textContent = c.desc;
+      c.bits.forEach((b) => { const li = document.createElement("li"); li.textContent = b; a.querySelector("ul").appendChild(li); });
+      g.appendChild(a);
+    });
+  </script>
+</body>
+</html>

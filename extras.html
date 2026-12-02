@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukul &amp; Shruti · Wedding Extras</title>
+  <meta name="description" content="Scratch to reveal the date, plan what to wear, and pick your side for Mukul &amp; Shruti's wedding.">
+  <meta name="theme-color" content="#fbf4e6">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lib/common.css">
+  <link rel="stylesheet" href="lib/extras.css">
+  <style>
+    body { margin: 0; background: #fbf4e6; color: #3a2a22; font-family: Inter, system-ui, sans-serif; overflow-x: hidden;
+      background-image: radial-gradient(circle at 10% 0%, rgba(201,149,43,.14), transparent 40%), radial-gradient(circle at 90% 30%, rgba(125,34,56,.10), transparent 45%); }
+    .ex-head { text-align: center; padding: 40px 20px 10px; }
+    .ex-head a { color: #7d2238; font-weight: 600; text-underline-offset: 3px; }
+    .ex-scooter { width: min(280px, 70vw); margin: 0 auto 6px; }
+    .ex-scooter svg { width: 100%; height: auto; display: block; }
+    .ex-head h1 { margin: 6px 0 4px; font: 700 clamp(2rem, 7vw, 3.2rem)/1.1 "Playfair Display", Georgia, serif; color: #7d2238; }
+    .ex-head p { margin: 0 auto; max-width: 560px; color: #7a6656; }
+    main { max-width: 980px; margin: 0 auto; padding: 10px 18px 60px; display: grid; gap: 26px; }
+    .ex-card { background: rgba(255,253,248,.7); border-radius: 20px; padding: clamp(16px, 4vw, 28px); box-shadow: 0 10px 30px rgba(58,42,34,.08); }
+    .ex-foot { text-align: center; color: #7a6656; padding: 0 20px 40px; font-family: Caveat, cursive; font-size: 1.4rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#ex-main">Skip to content</a>
+  <header class="ex-head">
+    <div class="ex-scooter" id="ex-scooter"></div>
+    <h1>Wedding extras</h1>
+    <p>Three small things for our guests. Every concept page can use them. <a href="index.html">Back to all invitations</a></p>
+  </header>
+  <main id="ex-main">
+    <section class="ex-card" aria-label="Scratch card"><div id="ex-scratch"></div></section>
+    <section class="ex-card" aria-label="Dress code planner"><div id="ex-dress"></div></section>
+    <section class="ex-card" aria-label="Badge maker"><div id="ex-badge"></div></section>
+  </main>
+  <p class="ex-foot">See you in Haryana · 11 &amp; 12 Feb 2027</p>
+  <script src="config.js"></script>
+  <script src="lib/fx.js"></script>
+  <script src="lib/scooter.js"></script>
+  <script src="lib/extras.js"></script>
+  <script>
+    document.getElementById("ex-scooter").innerHTML = MSScooter({ animate: true });
+    MSExtras.scratch(document.getElementById("ex-scratch"));
+    MSExtras.dressPlanner(document.getElementById("ex-dress"));
+    MSExtras.badges(document.getElementById("ex-badge"));
+  </script>
+</body>
+</html>

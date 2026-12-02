@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukul &amp; Shruti · A Love Story (a pop-up book)</title>
+  <meta name="description" content="Open our pop-up storybook: Patiala, Charkhi Dadri, Hyderabad, Seattle and the mandap. 11–12 February 2027. RSVP inside.">
+  <meta property="og:title" content="Mukul &amp; Shruti · A Love Story">
+  <meta property="og:description" content="A paper pop-up storybook invitation. Pull the tabs, lift the flaps, spin the wheel. 11–12 Feb 2027 · Haryana.">
+  <meta property="og:image" content="photos/6979.jpg">
+  <meta name="theme-color" content="#5c0b2b">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;700&family=Great+Vibes&family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Amita:wght@400;700&family=Inter:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lib/common.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="pb">
+  <a class="skip" href="#pb-main">Skip to the book</a>
+  <header class="pb-bar">
+    <p class="pb-brand"><span aria-hidden="true">✿</span> <span id="pb-brand-t">A pop-up love story</span></p>
+    <div class="pb-tools">
+      <button class="pb-tool" id="pb-close" type="button" hidden>Close book</button>
+      <button class="pb-tool" id="pb-flat" type="button" aria-pressed="false">Read as pages</button>
+    </div>
+  </header>
+  <main id="pb-main" class="pb-main" tabindex="-1">
+    <h1 class="sr-only" id="pb-h1">Pop-up storybook invitation</h1>
+    <div class="pb-stage" id="pb-stage"></div>
+    <nav class="pb-nav" aria-label="Turn pages">
+      <button class="pb-turn" id="pb-prev" type="button" aria-label="Previous page"><span aria-hidden="true">❮</span></button>
+      <p class="pb-ind" id="pb-ind" aria-live="polite"></p>
+      <button class="pb-turn" id="pb-next" type="button" aria-label="Next page"><span aria-hidden="true">❯</span></button>
+    </nav>
+  </main>
+  <footer class="pb-foot">
+    <p>Made with paper, glue and a lot of love · <a href="index.html">More invitation styles</a></p>
+  </footer>
+  <dialog class="pb-lb" id="pb-lb" aria-labelledby="pb-lb-cap">
+    <figure>
+      <img id="pb-lb-img" src="" alt="">
+      <figcaption id="pb-lb-cap"></figcaption>
+    </figure>
+    <div class="pb-lb-ctl">
+      <button type="button" id="pb-lb-prev" aria-label="Previous photo">❮</button>
+      <button type="button" id="pb-lb-close">Tuck it back</button>
+      <button type="button" id="pb-lb-next" aria-label="Next photo">❯</button>
+    </div>
+  </dialog>
+  <noscript>Please turn on JavaScript to open this pop-up book.</noscript>
+  <script src="config.js"></script>
+  <script src="lib/fx.js"></script>
+  <script src="lib/logo.js"></script>
+  <script src="lib/rsvp.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

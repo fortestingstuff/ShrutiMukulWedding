@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Save the Date · minimal animated posters</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=Yatra+One&family=Tiro+Devanagari+Hindi&family=Playfair+Display:wght@900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f2ea; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #stage > * { position: absolute; left: 0; top: 0; }
+  svg { overflow: visible; }
+  img { display: block; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--len, 1s) ease-in-out forwards; animation-delay: var(--d, 0s); }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop .7s cubic-bezier(.2,1.5,.4,1) both; animation-delay: var(--d, 0s); }
+  .fade { animation: fade 1s ease both; animation-delay: var(--d, 0s); }
+  .up { animation: up 1.1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  .fillup { animation: fillup 2s cubic-bezier(.6,0,.2,1) both; animation-delay: var(--d, 0s); }
+  .land { animation: land 1.3s cubic-bezier(.3,1.5,.5,1) both; animation-delay: var(--d, 0s); }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; animation-delay: var(--sw, 0s); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.1) rotate(-25deg); } 65% { opacity: 1; transform: scale(1.1) rotate(3deg); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes up { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+  @keyframes fillup { from { transform: translateY(var(--h, 800px)); } to { transform: none; } }
+  @keyframes land { 0% { opacity: 0; transform: translateY(-260px); } 55% { opacity: 1; transform: translateY(10px) scale(1, .96); } 75% { transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @keyframes sway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+  @keyframes sunrise { from { transform: translateY(520px); } to { transform: none; } }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+  @keyframes wipeup { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .paper { width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 40%, #fffdf9 0%, var(--paper, #f7f3ec) 62%); }
+  .grain { inset: -20px; width: 1120px; height: 1960px; pointer-events: none; opacity: .55; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .07' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .32  0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .tiny { font: 500 28px 'DM Sans', sans-serif; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(async function () {
+  "use strict";
+  const q = new URLSearchParams(location.search), D = q.get("d") || "1";
+  const S = document.getElementById("stage");
+  const NS = "http://www.w3.org/2000/svg";
+  const add = (parent, html) => { parent.insertAdjacentHTML("beforeend", html); return parent.lastElementChild; };
+  const rnd = (() => { let a = 7; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })();
+  await Promise.all(["700 100px 'Bodoni Moda'", "400 100px 'Great Vibes'", "400 100px 'Yatra One'", "900 100px 'Playfair Display'", "400 100px 'Pinyon Script'", "italic 400 100px 'Instrument Serif'"].map((f) => document.fonts.load(f, "MSमुश्रु11 12").catch(() => null)));
+  const cv = document.createElement("canvas").getContext("2d");
+  const ink = (font, text) => { cv.font = font; const m = cv.measureText(text); return { w: m.width, asc: m.actualBoundingBoxAscent, desc: m.actualBoundingBoxDescent, l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight }; };
+  const CUT = "photos/couple-cut.png";
+
+  /* ---- shared flowers ---- */
+  const lotus = (r, c1, c2, rim) => {
+    let s = "";
+    [-64, -34, 34, 64, 0].forEach((a) => s += `<path d="M0 0 C${-r * .46} ${-r * .26} ${-r * .44} ${-r * .92} 0 ${-r} C${r * .44} ${-r * .92} ${r * .46} ${-r * .26} 0 0Z" fill="url(#lg)" stroke="${rim}" stroke-width="1.2" stroke-opacity=".7" transform="rotate(${a})"/>`);
+    return s + `<circle r="${r * .1}" fill="#f7c85a"/>`;
+  };
+  const rosette = (r, c1, c2) => { let s = ""; for (let i = 0; i < 14; i++) s += `<path d="M0 0 C${r * .2} ${-r * .3} ${r * .5} ${-r * .3} ${r * .72} 0 C${r * .5} ${r * .3} ${r * .2} ${r * .3} 0 0Z" fill="${i % 2 ? c1 : c2}" stroke="#4f7a4a" stroke-width="1" transform="rotate(${i * 25.7}) translate(${r * .12} 0)"/>`; for (let i = 0; i < 10; i++) s += `<path d="M0 0 C${r * .15} ${-r * .22} ${r * .38} ${-r * .22} ${r * .54} 0 C${r * .38} ${r * .22} ${r * .15} ${r * .22} 0 0Z" fill="${i % 2 ? c2 : c1}" stroke="#4f7a4a" stroke-width="1" transform="rotate(${i * 36 + 12}) translate(${r * .08} 0)"/>`; return s; };
+  const gradDefs = (c1, c2) => `<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter></defs>`;
+  const cornerFlorals = (svg, col) => {
+    [[60, 70, 1], [1030, 1870, -1]].forEach(([x, y, d]) => add(svg, `<g opacity=".16" transform="translate(${x} ${y}) rotate(${d > 0 ? 20 : 200})"><g class="fade" style="--d:1s">${lotus(120, "#f6c4cf", "#e48ba2", "#c9768c")}<path d="M0 0 C60 80 40 200 -20 280" stroke="#8aa57a" stroke-width="6" fill="none"/></g></g>`));
+  };
+
+  /* ---- paper + base ---- */
+  add(S, `<div class="paper" style="--paper:${D === "5" ? "#f1e9de" : "#f7f3ec"}"></div>`);
+
+  /* ============ 1 & 2 : ILLUSTRATED MONOGRAM ============ */
+  async function monogram(hindi) {
+    const svg = add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute"></svg>`);
+    const pal = hindi ? { base: "#e5892e", c1: "#f9d8e2", c2: "#ec7fa0", rim: "#c9507a", leafA: "#6f9a58", leafB: "#8db36f", sky: "#fff1d6" } : { base: "#d9778f", c1: "#fbd9e1", c2: "#ec7fa0", rim: "#c9507a", leafA: "#6f9a58", leafB: "#8db36f", sky: "#fde7ec" };
+    add(svg, gradDefs(pal.c1, pal.c2));
+    cornerFlorals(svg);
+    let letters = "", box;
+    if (hindi) {
+      const f = "400 720px 'Yatra One'", m = ink(f, "मुश्रु"), x = 540 - (m.w) / 2 + 10, y = 1420;
+      box = { x0: x - m.l, x1: x + m.r, y0: y - m.asc, y1: y + m.desc, topX: x + m.w * .38 };
+      letters = `<text x="${x}" y="${y}" font-family="'Yatra One'" font-size="720">मुश्रु</text>`;
+    } else {
+      const fM = "900 640px 'Playfair Display'", fS = "900 640px 'Playfair Display'", mM = ink(fM, "M"), mS = ink(fS, "S");
+      const total = mM.w * 1.0 + mS.w, xM = 540 - total / 2 + 8, xS = xM + mM.w * 1.0, y = 1440;
+      box = { x0: xM - mM.l, x1: xS + mS.r, y0: y - mM.asc, y1: y + Math.max(mM.desc, mS.desc), topX: xM + mM.w * .32 };
+      letters = `<text x="${xM}" y="${y}" font-family="'Playfair Display'" font-weight="900" font-size="640">M</text><text x="${xS}" y="${y}" font-family="'Playfair Display'" font-weight="900" font-size="640">S</text>`;
+    }
+    add(svg, `<defs><clipPath id="lc">${letters}</clipPath></defs>`);
+    // base fill rising + pattern
+    const fill = add(svg, `<g clip-path="url(#lc)"><g class="fillup" style="--d:.8s;--h:900px"><rect x="0" y="${box.y0 - 40}" width="1080" height="${box.y1 - box.y0 + 80}" fill="${pal.base}"/></g></g>`);
+    const g = add(svg, `<g clip-path="url(#lc)"></g>`);
+    const W = box.x1 - box.x0, Hh = box.y1 - box.y0;
+    // vines + lotus + rosettes
+    const items = [];
+    for (let i = 0; i < 6; i++) { const x = box.x0 + rnd() * W, y = box.y0 + rnd() * Hh; items.push(`<path d="M${x} ${y + 180} C${x - 60} ${y + 90} ${x + 60} ${y + 30} ${x} ${y - 90}" stroke="${pal.leafA}" stroke-width="7" fill="none" stroke-linecap="round" pathLength="1" class="draw" style="--d:${(2.6 + i * .25).toFixed(2)}s;--len:1.2s"/>`); }
+    g.insertAdjacentHTML("beforeend", items.join(""));
+    for (let i = 0; i < 26; i++) {
+      const x = box.x0 + rnd() * W, y = box.y0 + rnd() * Hh, r = 46 + rnd() * 50;
+      const d = (2.9 + rnd() * 2.6).toFixed(2);
+      if (i % 3 === 0) add(g, `<g class="pop" style="--d:${d}s"><g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd() * 30 - 15).toFixed(0)})"><g class="sway" style="--sw:${(rnd() * 2).toFixed(2)}s">${rosette(r * 1.5, pal.leafA, pal.leafB)}</g></g></g>`);
+      else add(g, `<g class="pop" style="--d:${d}s"><g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(rnd() * 40 - 20).toFixed(0)})"><g class="sway" style="--sw:${(rnd() * 2).toFixed(2)}s">${lotus(r, pal.c1, pal.c2, pal.rim)}</g></g></g>`);
+    }
+    // landmarks
+    const H = window.MSLogoHindi;
+    if (H) {
+      const P = { a: "#c9892e", b: "#8a4a3a", c: "#e5b24a", ink: "#4a2a1a", soft: "#fff0c8", pale: "#fffaf0" };
+      [["charminar", box.x0 + W * .24, box.y1 - 150, 1.9], ["needle", box.x0 + W * .78, box.y1 - 190, 1.9], ["bicycle", box.x0 + W * .5, box.y0 + Hh * .62, 1.7], ["laptop", box.x0 + W * .62, box.y0 + Hh * .36, 1.6]].forEach(([ic, x, y, s], i) =>
+        add(g, `<g class="pop" style="--d:${(5.6 + i * .3).toFixed(2)}s"><g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s})">${H.icons[ic](P, "m" + i)}</g></g>`));
+    }
+    // the couple stand on top of the letter
+    const CW = 250, CH = Math.round(CW / .4776);
+    add(S, `<div class="land" style="--d:6.4s;left:${(box.topX - CW / 2).toFixed(0)}px;top:${(box.y0 - CH + 18).toFixed(0)}px;width:${CW}px;height:${CH}px"><img src="${CUT}" style="width:${CW}px;filter:drop-shadow(0 8px 10px rgba(60,30,20,.3))" alt=""></div>`);
+    add(S, `<div class="fade tiny" style="--d:.3s;left:0;width:1080px;text-align:center;top:140px;color:#8a6a4a">Save the date</div>`);
+    add(S, `<div class="up" style="--d:7.6s;left:0;width:1080px;text-align:center;top:1690px;font:600 64px 'Cormorant Garamond',serif;letter-spacing:.14em;padding-left:.14em;color:#6a4a3a">11 · 12 FEBRUARY 2027</div>`);
+    add(S, `<div class="fade tiny" style="--d:8.2s;left:0;width:1080px;text-align:center;top:1782px;font-size:22px;letter-spacing:.34em;color:#9a7a5a">Royal Pepper · Kathuwas, Haryana</div>`);
+  }
+
+  /* ============ 3 : PHOTO NUMERALS ============ */
+  function photoNums() {
+    const f = "900 840px 'Playfair Display'", a = ink(f, "11"), b = ink(f, "12");
+    const xa = 540 - a.w / 2, xb = 540 - b.w / 2, ya = 790, yb = 1420;
+    const svg = add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute">
+      <defs><clipPath id="nc"><text x="${xa}" y="${ya}" font-family="'Playfair Display'" font-weight="900" font-size="840">11</text><text x="${xb}" y="${yb}" font-family="'Playfair Display'" font-weight="900" font-size="840">12</text></clipPath></defs>
+      <g clip-path="url(#nc)"><g class="up" style="--d:.8s"><image href="photos/6962.jpg" x="20" y="130" width="1040" height="1560" preserveAspectRatio="xMidYMid slice" style="animation:zoom 14s ease-out both"/></g></g>
+      <g clip-path="url(#nc)"><rect x="0" y="0" width="1080" height="1920" fill="#f7f3ec" style="animation:wipeBack 2.4s cubic-bezier(.6,0,.2,1) .6s both"/></g></svg>`);
+    const st = document.createElement("style"); st.textContent = "@keyframes zoom{from{transform:scale(1.12);transform-origin:50% 50%}to{transform:scale(1)}}@keyframes wipeBack{from{transform:translateY(0)}to{transform:translateY(-1920px)}}"; document.head.appendChild(st);
+    add(S, `<div class="fade tiny" style="--d:.3s;left:0;width:1080px;text-align:center;top:110px;color:#6a5a4a">Save the date</div>`);
+    add(S, `<div class="up" style="--d:4.4s;left:0;width:1080px;text-align:center;top:1560px;font:italic 400 100px 'Instrument Serif',serif;color:#3a2e26">Mukul &amp; Shruti</div>`);
+    add(S, `<div class="fade tiny" style="--d:5.2s;left:0;width:1080px;text-align:center;top:1700px;font-size:24px;color:#6a5a4a">February 2027 · Royal Pepper, Kathuwas, Haryana</div>`);
+  }
+
+  /* ============ 4 : ENSO ============ */
+  function enso() {
+    const svg = add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute">
+      <defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" result="d"/><feGaussianBlur in="d" stdDeviation="1.2"/></filter></defs>
+      <g filter="url(#ink)"><path d="M820 560 C 700 400 400 400 290 600 C 190 790 260 1090 500 1170 C 760 1250 930 1060 900 840 C 890 760 860 700 820 640" fill="none" stroke="#c8553d" stroke-width="46" stroke-linecap="round" opacity=".88" pathLength="1" class="draw" style="--d:.6s;--len:2.6s"/>
+      <path d="M826 556 C 706 410 404 410 296 604 C 196 790 266 1084 502 1162" fill="none" stroke="#9a3a28" stroke-width="14" stroke-linecap="round" opacity=".5" pathLength="1" class="draw" style="--d:.8s;--len:2.4s"/></g></svg>`);
+    const CW = 430, CH = Math.round(CW / .4776);
+    add(S, `<div class="up" style="--d:2.6s;left:${540 - CW / 2}px;top:${870 - CH + 270}px;width:${CW}px;height:${CH}px"><img src="${CUT}" style="width:${CW}px;filter:drop-shadow(0 18px 20px rgba(60,30,20,.25))" alt=""></div>`);
+    add(S, `<div class="fade tiny" style="--d:.3s;left:0;width:1080px;text-align:center;top:150px;color:#6a5a4a">Save the date</div>`);
+    add(S, `<div class="up" style="--d:3.8s;left:0;width:1080px;text-align:center;top:1370px;font:400 150px/1 'Pinyon Script',cursive;color:#3a2e26">Mukul &amp; Shruti</div>`);
+    add(S, `<div class="up" style="--d:4.6s;left:0;width:1080px;text-align:center;top:1580px;font:500 50px 'Cormorant Garamond',serif;letter-spacing:.4em;padding-left:.4em;color:#c8553d">11 · 12 · 02 · 2027</div>`);
+    add(S, `<div class="fade tiny" style="--d:5.4s;left:0;width:1080px;text-align:center;top:1680px;font-size:22px;color:#8a7a6a">Royal Pepper · Kathuwas, Haryana</div>`);
+  }
+
+  /* ============ 5 : SUNRISE ============ */
+  function sunrise() {
+    const hy = 1300;
+    add(S, `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0;position:absolute"><defs><clipPath id="above"><rect x="0" y="0" width="1080" height="${hy}"/></clipPath>
+      <radialGradient id="sg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#e0765a"/><stop offset="1" stop-color="#c8553d"/></radialGradient></defs>
+      <g clip-path="url(#above)"><g style="animation:sunrise 3.4s cubic-bezier(.3,.7,.2,1) .6s both"><circle cx="540" cy="${hy - 300}" r="360" fill="url(#sg)" opacity=".95"/></g></g>
+      <line x1="120" y1="${hy}" x2="960" y2="${hy}" stroke="#3a2e26" stroke-width="2.5" pathLength="1" class="draw" style="--d:.2s;--len:1.6s"/></svg>`);
+    const CW = 400, CH = Math.round(CW / .4776);
+    add(S, `<div class="up" style="--d:3.2s;left:${540 - CW / 2}px;top:${hy - CH + 6}px;width:${CW}px;height:${CH}px"><img src="${CUT}" style="width:${CW}px;filter:drop-shadow(0 6px 6px rgba(60,30,20,.3))" alt=""></div>`);
+    add(S, `<div class="fade" style="--d:.4s;left:0;width:1080px;text-align:center;top:170px;font:italic 400 150px/1 'Instrument Serif',serif;color:#3a2e26">save the date</div>`);
+    add(S, `<div class="up" style="--d:4.4s;left:0;width:1080px;text-align:center;top:1400px;font:500 54px 'DM Sans',sans-serif;letter-spacing:.5em;padding-left:.5em;color:#3a2e26">11 — 12 FEB 2027</div>`);
+    add(S, `<div class="fade tiny" style="--d:5.2s;left:0;width:1080px;text-align:center;top:1500px;font-size:24px;letter-spacing:.4em;color:#6a5a4a">Mukul &amp; Shruti</div>`);
+    add(S, `<div class="fade tiny" style="--d:5.8s;left:0;width:1080px;text-align:center;top:1560px;font-size:20px;letter-spacing:.32em;color:#8a7a6a">Royal Pepper · Kathuwas, Haryana</div>`);
+  }
+
+  ({ 1: () => monogram(false), 2: () => monogram(true), 3: photoNums, 4: enso, 5: sunrise }[D] || (() => monogram(false)))();
+  await (D === "1" || D === "2" ? Promise.resolve() : Promise.resolve());
+  add(S, `<div class="grain"></div>`);
+
+  window.__seek = (sec) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = sec * 1000; });
+  window.__ready = false;
+  const imgs = [...document.images].map((im) => (im.decode ? im.decode().catch(() => {}) : 0));
+  Promise.all([document.fonts.ready, ...imgs]).then(() => setTimeout(() => {
+    const t = q.get("t"); if (t != null) window.__seek(parseFloat(t));
+    window.__ready = true;
+  }, 700));
+})();
+</script>
+<script src="lib/logo-hindi.js"></script>
+</body></html>

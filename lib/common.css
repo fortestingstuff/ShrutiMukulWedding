@@ -1,0 +1,51 @@
+/* Shared base + RSVP form styling. Each concept sets --rf-* variables. */
+* { box-sizing: border-box; }
+/* `hidden` must always win, or closed overlays (display:grid etc.) still block clicks. */
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+button { font: inherit; }
+[lang="hi"] { font-family: "Tiro Devanagari Hindi", serif; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 99999; background: #fff; color: #000; padding: 8px 12px; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--focus, #ffb703); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* RSVP form */
+.rsvp-form { display: grid; gap: 16px; text-align: left; color: var(--rf-ink, inherit); }
+.rf-field { margin: 0; padding: 0; border: 0; min-width: 0; }
+.rf-field > label, .rf-field > legend { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; color: var(--rf-label, inherit); }
+.rsvp-form input:not([type=radio]):not([type=checkbox]), .rsvp-form textarea {
+  width: 100%; font: inherit; color: var(--rf-ink, inherit); padding: 12px 14px;
+  background: var(--rf-input, rgba(255,255,255,.08)); border: 1px solid var(--rf-line, rgba(255,255,255,.25));
+  border-radius: var(--rf-radius, 8px); transition: border-color .2s, box-shadow .2s;
+}
+.rsvp-form input:focus, .rsvp-form textarea:focus { outline: none; border-color: var(--rf-accent, #e50914); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rf-accent, #e50914) 30%, transparent); }
+.rf-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.rf-pill { position: relative; cursor: pointer; }
+.rf-pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.rf-pill span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--rf-line, rgba(255,255,255,.3)); transition: all .2s; }
+.rf-pill input:checked + span { background: var(--rf-accent, #e50914); border-color: var(--rf-accent, #e50914); color: var(--rf-on-accent, #fff); }
+.rf-pill input:focus-visible + span { outline: 3px solid var(--focus, #ffb703); outline-offset: 2px; }
+.rf-stepper { display: flex; align-items: stretch; max-width: 180px; }
+.rf-stepper input { text-align: center; border-radius: 0 !important; -moz-appearance: textfield; }
+.rf-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.rf-step { width: 44px; border: 1px solid var(--rf-line, rgba(255,255,255,.25)); background: var(--rf-input, rgba(255,255,255,.08)); color: inherit; font-size: 1.3rem; cursor: pointer; }
+.rf-step:first-child { border-radius: var(--rf-radius, 8px) 0 0 var(--rf-radius, 8px); }
+.rf-step:last-child { border-radius: 0 var(--rf-radius, 8px) var(--rf-radius, 8px) 0; }
+.rf-names { display: grid; gap: 10px; margin: 14px 0; }
+.rf-names[hidden] { display: none; }
+.rf-name-row label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 4px; color: var(--rf-label, inherit); }
+.rf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rf-submit { padding: 14px 20px; border: 0; border-radius: var(--rf-radius, 8px); background: var(--rf-accent, #e50914); color: var(--rf-on-accent, #fff);
+  font-weight: 700; font-size: 1rem; letter-spacing: .03em; cursor: pointer; transition: transform .15s, filter .2s; }
+.rf-submit:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.rf-submit:disabled { opacity: .6; cursor: wait; }
+.rf-status { margin: 0; min-height: 1.4em; text-align: center; font-weight: 600; }
+.rf-status.ok { color: var(--rf-ok, #46d369); }
+.rf-status.err { color: var(--rf-err, #ff6b6b); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
